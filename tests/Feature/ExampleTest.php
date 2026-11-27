@@ -10,10 +10,12 @@ class ExampleTest extends TestCase
     /**
      * A basic test example.
      */
-    public function test_the_homepage_redirects_to_asset_records(): void
+    public function test_the_homepage_introduces_efcharisto_nexus(): void
     {
         $response = $this->get('/');
 
-        $response->assertRedirect(route('assets.index'));
+        $response->assertOk()
+            ->assertSee('Efcharisto Nexus')
+            ->assertSee('About the system');
     }
 }
