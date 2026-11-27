@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Local secrets
 .env
 .env.*
@@ -18,3 +19,33 @@ laravel/storage/*.key
 *.sqlite
 *.sqlite3
 *.log
+=======
+*.log
+.DS_Store
+.env
+.env.backup
+.env.production
+.phpactor.json
+.phpunit.result.cache
+/.codex
+/.cursor/
+/.idea
+/.nova
+/.phpunit.cache
+/.vscode
+/.zed
+/auth.json
+/node_modules
+/database/*.sqlite
+/public/build
+/public/fonts-manifest.dev.json
+/public/hot
+/public/storage
+/storage/*.key
+/storage/pail
+/vendor
+_ide_helper.php
+Homestead.json
+Homestead.yaml
+Thumbs.db
+>>>>>>> 754fff1bc95504f0b9cfc84fb43e5b27e3c957ee

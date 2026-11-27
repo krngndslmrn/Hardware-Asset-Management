@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 services:
   mysql:
     image: mysql:8.0
@@ -120,3 +121,16 @@ volumes:
 networks:
   joana-network:
     external: true
+=======
+﻿services:
+  laravel-web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: laravel-web
+    ports:
+      - "8000:8000"
+    volumes:
+      - .:/var/www/html
+    command: php artisan serve --host=0.0.0.0 --port=8000
+>>>>>>> 754fff1bc95504f0b9cfc84fb43e5b27e3c957ee
