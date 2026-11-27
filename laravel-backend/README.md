@@ -59,3 +59,30 @@ If you discover a security vulnerability within Laravel, please send an e-mail t
 ## License
 
 The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+
+## Inventory and Warehouse API
+
+The authenticated API is available under `/api/v1` and requires a Sanctum bearer token. Run `php artisan migrate` to create the warehouse, inventory, and stock movement tables.
+
+### Warehouses
+
+- `GET /api/v1/warehouses` — list warehouses with inventory item counts
+- `POST /api/v1/warehouses` — create with `code`, `name`, and optional `description` and `address`
+- `GET`, `PUT`, `PATCH`, and `DELETE /api/v1/warehouses/{warehouse}` — retrieve, update, or delete a warehouse; warehouses with inventory items cannot be deleted
+
+### Inventory
+
+- `GET /api/v1/inventory-items` — list items; optional filters: `warehouse_id`, `search`, and `stock_status` (`available`, `low_stock`, or `out_of_stock`)
+- `POST /api/v1/inventory-items` — create an item with `warehouse_id`, `sku`, `name`, and optional `category`, `unit`, `description`, `low_stock_threshold`, and `initial_stock`
+- `GET`, `PUT`, `PATCH`, and `DELETE /api/v1/inventory-items/{inventoryItem}` — retrieve, update item details, or delete an item without movement history
+
+Inventory quantity is changed only through stock movement endpoints. Creating an item with `initial_stock` records an opening stock-in movement.
+
+### Stock records
+
+- `POST /api/v1/inventory-items/{inventoryItem}/stock-in` — record incoming stock using positive `quantity`, optionally with `reference` and `notes`
+- `POST /api/v1/inventory-items/{inventoryItem}/stock-out` — record outgoing stock using positive `quantity`, optionally with `reference` and `notes`; stock cannot go below zero
+- `GET /api/v1/stock-movements` — list movement history; optional filters: `inventory_item_id`, `type` (`in` or `out`), `from_date`, and `to_date`
+- `GET /api/v1/inventory-reports` — item, stock, warehouse, and stock movement totals; optional movement date filters: `from_date` and `to_date`
+
+Quantities support up to three decimal places. Movement records capture the before and after balances and the authenticated user who recorded them.

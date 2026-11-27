@@ -1,0 +1,16 @@
+
+services:
+  laravel:
+    image: app-system-laravel:1.0
+    container_name: app-system-laravel
+    ports:
+      - "8001:8000"
+    volumes:
+      - ./:/var/www/html
+    networks:
+      - dev-network
+    restart: unless-stopped
+
+networks:
+  dev-network:
+    external: true
